@@ -1,0 +1,174 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Wolfcrafter321/blender-macro-tab/main/schemas/macro-tab.schema.json",
+  "items": [
+    // ---- Mesh / UV ----
+    {
+      "id": "uv-unwrap",
+      "type": "button",
+      "label": { "en": "Unwrap", "ja": "展開" },
+      "category": "UV",
+      "description": { "en": "Unwrap the selected faces (Edit Mode).", "ja": "選択した面をUV展開します（編集モード）。" },
+      "operator": "uv.unwrap",
+      "args": { "method": "ANGLE_BASED", "margin": 0.01 }
+    },
+    {
+      "id": "uv-mark-seam",
+      "type": "button",
+      "label": { "en": "Mark Seam", "ja": "シームを付ける" },
+      "category": "UV",
+      "operator": "mesh.mark_seam",
+      "args": { "clear": false }
+    },
+    {
+      "id": "uv-clear-seam",
+      "type": "button",
+      "label": { "en": "Clear Seam", "ja": "シームを消す" },
+      "category": "UV",
+      "operator": "mesh.mark_seam",
+      "args": { "clear": true }
+    },
+    {
+      "id": "rename-mesh-data",
+      "type": "button",
+      "label": { "en": "Rename Mesh Data to Object Name", "ja": "メッシュデータ名をオブジェクト名にする" },
+      "category": "Mesh",
+      "operator": "macro_tab.rename_mesh_data"
+    },
+
+    // ---- Rig ----
+    {
+      "id": "rig-deform-on",
+      "type": "button",
+      "label": { "en": "Deform ON (all bones)", "ja": "Deform ON（全ボーン）" },
+      "category": "Rig",
+      "operator": "macro_tab.set_deform",
+      "args": { "deform": true }
+    },
+    {
+      "id": "rig-deform-off",
+      "type": "button",
+      "label": { "en": "Deform OFF (all bones)", "ja": "Deform OFF（全ボーン）" },
+      "category": "Rig",
+      "operator": "macro_tab.set_deform",
+      "args": { "deform": false }
+    },
+    {
+      "id": "rig-clear-vertex-groups",
+      "type": "button",
+      "label": { "en": "Clear All Vertex Groups", "ja": "頂点グループをすべて削除" },
+      "category": "Rig",
+      "operator": "macro_tab.clear_vertex_groups",
+      "confirm": { "en": "Delete every vertex group of the selected meshes?", "ja": "選択したメッシュの頂点グループをすべて削除しますか？" }
+    },
+    {
+      "id": "rig-bone-cubes",
+      "type": "button",
+      "label": { "en": "Cubes on Bones", "ja": "ボーンにキューブ" },
+      "category": "Rig",
+      "operator": "macro_tab.bone_cubes"
+    },
+    {
+      "id": "rig-bone-spheres",
+      "type": "button",
+      "label": { "en": "Spheres on Bones", "ja": "ボーンにスフィア" },
+      "category": "Rig",
+      "operator": "macro_tab.bone_spheres"
+    },
+    {
+      "id": "sep-constraints",
+      "type": "splitter",
+      "label": { "en": "Constraints", "ja": "コンストレイント" },
+      "category": "Rig"
+    },
+    {
+      "id": "rig-copy-transforms",
+      "type": "button",
+      "label": { "en": "Copy Transforms to IK/FK", "ja": "IK/FK へ Copy Transforms" },
+      "category": "Rig",
+      "operator": "macro_tab.add_copy_transforms"
+    },
+    {
+      "id": "rig-copy-armature-motion",
+      "type": "button",
+      "label": { "en": "Follow Other Armature", "ja": "別アーマチュアに追従" },
+      "category": "Rig",
+      "operator": "macro_tab.copy_armature_motion"
+    },
+    {
+      "id": "rig-child-of",
+      "type": "button",
+      "label": { "en": "Bone Child Of (same name)", "ja": "同名ボーンに Child Of" },
+      "category": "Rig",
+      "operator": "macro_tab.child_of_by_name"
+    },
+    {
+      "id": "rig-clear-constraints",
+      "type": "button",
+      "label": { "en": "Clear All Bone Constraints", "ja": "ボーンのコンストレイントを全削除" },
+      "category": "Rig",
+      "operator": "macro_tab.clear_bone_constraints",
+      "icon": "TRASH",
+      "confirm": { "en": "Remove all constraints of the armature's bones?", "ja": "アーマチュアの全ボーンのコンストレイントを削除しますか？" }
+    },
+
+    // ---- Animation ----
+    {
+      "id": "anim-toggle-constraints",
+      "type": "button",
+      "label": { "en": "Toggle Bone Constraints", "ja": "コンストレイントのON/OFF" },
+      "category": "Animation",
+      "operator": "macro_tab.toggle_bone_constraints"
+    },
+    {
+      "id": "anim-bake-clip",
+      "type": "button",
+      "label": { "en": "Bake to Named Clip...", "ja": "名前を付けてベイク..." },
+      "category": "Animation",
+      "operator": "macro_tab.bake_to_named_clip",
+      "context": "INVOKE_DEFAULT"
+    },
+
+    // ---- Settings ("prop") ----
+    {
+      "id": "sep-settings",
+      "type": "splitter",
+      "label": { "en": "Settings", "ja": "設定" }
+    },
+    {
+      "id": "snap",
+      "type": "prop",
+      "label": { "en": "Snap", "ja": "スナップ" },
+      "path": "scene.tool_settings.use_snap"
+    },
+    {
+      "id": "film-transparent",
+      "type": "prop",
+      "label": { "en": "Transparent Background", "ja": "背景を透過" },
+      "path": "scene.render.film_transparent"
+    },
+    { "id": "gap", "type": "spacer", "size": "small" },
+
+    // ---- Hidden example ("script" needs the preference "Allow Script Blocks") ----
+    {
+      "id": "example-script",
+      "type": "button",
+      "enabled": false,
+      "label": "My script",
+      "category": "Scripts",
+      "script": "~/my_blender_script.py"
+    }
+  ],
+
+  "lists": [
+    { "id": "rigging", "label": { "en": "Rigging", "ja": "リギング" }, "items": [
+      "rig-deform-on", "rig-deform-off", "rig-clear-vertex-groups", "rig-bone-cubes", "rig-bone-spheres",
+      "sep-constraints", "rig-copy-transforms", "rig-copy-armature-motion", "rig-child-of", "rig-clear-constraints"
+    ] },
+    { "id": "animation", "label": { "en": "Animation", "ja": "アニメーション" }, "items": [
+      "anim-toggle-constraints", "anim-bake-clip", "rig-copy-armature-motion"
+    ] },
+    { "id": "modeling", "label": { "en": "Modeling", "ja": "モデリング" }, "items": [
+      "uv-unwrap", "uv-mark-seam", "uv-clear-seam", "rename-mesh-data", "snap"
+    ] }
+  ]
+}

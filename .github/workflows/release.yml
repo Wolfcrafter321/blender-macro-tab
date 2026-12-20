@@ -1,0 +1,49 @@
+name: Release
+
+# Push a tag like v1.0.0 to build the extension zip and attach it to a GitHub Release.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Tag and manifest version must match
+        run: |
+          version="$(sed -n 's/^version *= *"\(.*\)"/\1/p' macro_tab/blender_manifest.toml | head -n1)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME and blender_manifest.toml version $version differ" >&2
+            exit 1
+          fi
+      - run: python -I -m unittest discover -s tests -p "test_*.py"
+        env:
+          PYTHONPATH: tests
+      - run: python tools/check_config.py
+      - run: python tools/build.py
+      - name: Create the release and attach the zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="## $version" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          {
+            echo
+            echo "## Install"
+            echo
+            echo "Download macro_tab-$version.zip, then in Blender: Preferences > Get Extensions > (v) > Install from Disk..."
+          } >> notes.md
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "dist/macro_tab-$version.zip" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "dist/macro_tab-$version.zip" \
+              --title "Macro Tab $version" --notes-file notes.md --verify-tag
+          fi

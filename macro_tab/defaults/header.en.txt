@@ -1,0 +1,13 @@
+// Macro Tab config (defaults). Add or remove sidebar features here.
+// Saving the file updates the panel right away; no add-on reinstall is needed.
+// To start over: sidebar menu (v) > "Reset Config to Defaults" (your file is kept as a backup).
+//
+// Rules (for people and for AI):
+//   - One feature = one { ... } block in "items". To add a feature add a block; to remove it delete the block.
+//   - "id" is a unique name (letters, digits, "_", "-", "."). "type" is button / prop / splitter / spacer.
+//   - To hide a block without deleting it, write "enabled": false.
+//   - "lists" are presets: which blocks to show, in what order. Pick one from the dropdown at the top of the panel.
+//   - "category" groups blocks into a foldable box. "Rig/Constraints" puts a group inside a group.
+//   - "label" and "description" can be a text or {"en": "...", "ja": "..."}.
+//   - Comments (// and /* */) and trailing commas are allowed.
+//   - How to write each block: https://github.com/Wolfcrafter321/blender-macro-tab/blob/main/macro_tab/AI_GUIDE.md

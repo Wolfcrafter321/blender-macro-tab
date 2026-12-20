@@ -1,0 +1,135 @@
+{
+    "Testing": [
+        {
+            "name": "Test!",
+            "program": "import testing.geomgen; testing.geomgen.run()",
+            "description" : "Test"
+        }
+    ],
+    "Testing2": {
+        "buttons": [
+            {
+                "name": "Testing2 Button",
+                "program": "print('Testing2 button pressed')",
+                "description" : "Test"
+            }
+        ],
+        "children": {
+            "Nested Group": {
+                "buttons": [
+                    {
+                        "name": "Nested Button",
+                        "program": "print('Nested button pressed')",
+                        "description" : "Test"
+                    }
+                ],
+                "children": {
+                    "Nested Group 2": {
+                        "buttons": [
+                            {
+                                "name": "Deeply Nested Button",
+                                "program": "print('Deeply nested button pressed')",
+                                "description" : "Test"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "UV": [
+        {
+            "name": "Unwrap",
+            "program": "bpy.ops.uv.unwrap(method='ANGLE_BASED', margin=0.01)",
+            "description" : "Test"
+        },
+        {
+            "name": "Mark Seam",
+            "program": "bpy.ops.mesh.mark_seam(clear=False)",
+            "description" : "Test"
+        },
+        {
+            "name": "Clear Seam",
+            "program": "bpy.ops.mesh.mark_seam(clear=True)",
+            "description" : "Test"
+        }
+    ],
+    "Common": [
+        {
+            "name": "Rename Shape to Object Name",
+            "program": "import Common.common; Common.common.rename_mesh_data_to_object_name()",
+            "description" : "選択したメッシュオブジェクトのシェイプ(メッシュデータ)名をオブジェクト名と同じにする"
+        }
+    ],
+    "Rig Util": [
+        {
+            "name": "Set to Deform",
+            "program": "import testing.SetNotToDeform; testing.SetNotToDeform.run(True)",
+            "description" : "Test"
+        },
+        {
+            "name": "Set not to Deform",
+            "program": "import testing.SetNotToDeform; testing.SetNotToDeform.run(False)",
+            "description" : "Test"
+        },
+        {
+            "name": "Clear All Vertex Groups",
+            "program": "import RigUtil.rig_util; RigUtil.rig_util.clear_all_vertex_groups()",
+            "description" : "選択した全メッシュの頂点グループをすべて削除"
+        }
+    ],
+    "Rig Util2": [
+        {
+            "name": "Clear All Contraints",
+            "program": "import RigUtil.rig_util; RigUtil.rig_util.clear_all_constraints_from_joints()",
+            "description" : "Test"
+        },
+        {
+            "name": "Add Copy Transform Constraint",
+            "program": "import RigUtil.rig_util; RigUtil.rig_util.add_copy_transform_const()",
+            "description" : "Test"
+        },
+        {
+            "name": "Add Copy Transform Constraint 2",
+            "program": "import RigUtil.rig_util; RigUtil.rig_util.add_copy_trs_const()",
+            "description" : "Test"
+        },
+        {
+            "name": "Bone to bone ChildOf",
+            "program": "import RigUtil.rig_util; RigUtil.rig_util.add_childof_const_by_same_name()",
+            "description" : "Test"
+        },
+        {
+            "name": "Cubes to Bones",
+            "program": "import RigUtil.rig_util; RigUtil.rig_util.create_bone_cubes()",
+            "description" : "Test"
+        },
+        {
+            "name": "Sphere to Bones",
+            "program": "import RigUtil.rig_util; RigUtil.rig_util.create_bone_spheres()",
+            "description" : "Test"
+        }
+    ],
+    "Anim Util": [
+        {
+            "name": "Toggle Selected Bones Constraints",
+            "program": "import AnimUtil.anim_util; AnimUtil.anim_util.toggle_selected_bones_constraints()",
+            "description" : "選択ボーン(未選択時はアーマチュアの全ボーン)のコンストレイントをまとめてON/OFF切り替え"
+        },
+        {
+            "name": "Clear All Constraints",
+            "program": "import AnimUtil.anim_util; AnimUtil.anim_util.clear_all_constraints()",
+            "description" : "選択したアーマチュアの全ボーンのコンストレイントを削除"
+        },
+        {
+            "name": "Armature to Armature Const All",
+            "program": "import AnimUtil.anim_util; AnimUtil.anim_util.armature_to_armature_const_all()",
+            "description" : "選択した2つのアーマチュア間で同名ボーンにCopy Loc/Rot/Scaleを追加"
+        },
+        {
+            "name": "Bake to Named Clip",
+            "program": "import AnimUtil.anim_util; AnimUtil.anim_util.bake_animation_to_named_clip()",
+            "description" : "アーマチュアを選択して実行。入力した名前でアニメーションをベイクし(Visual Keying: ON, Only Selected: OFF)、同名のNLAトラックにプッシュダウンします。開始/終了フレームは選択中のアクションがあればその範囲、無ければシーンの範囲が初期値になり、ダイアログ上で調整できます"
+        }
+    ]
+}

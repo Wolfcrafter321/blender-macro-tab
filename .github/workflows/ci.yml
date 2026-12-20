@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11" # same minor version as Blender 4.2-4.5
+      - name: Unit tests (no Blender needed)
+        run: python -I -m unittest discover -s tests -p "test_*.py"
+        working-directory: .
+        env:
+          PYTHONPATH: tests
+      - name: Default config is valid
+        run: python tools/check_config.py
+      - name: Build the extension zip
+        run: python tools/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macro_tab-zip
+          path: dist/*.zip
+# The tests that need a real Blender (tests/blender/) are run locally with tools/run_tests.ps1.

@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+
+id = "macro_tab"
+version = "1.0.0"
+name = "Macro Tab"
+tagline = "One-click macros in the sidebar, configured by a JSON file"
+maintainer = "Wolfcrafter321"
+type = "add-on"
+
+website = "https://github.com/Wolfcrafter321/blender-macro-tab"
+
+# Blender 4.2 is the first release with Extensions. Not tested below 4.5 (see CHANGELOG).
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2024-2026 Wolfcrafter321"]
+
+tags = ["User Interface", "Rigging", "Animation"]
+
+[permissions]
+files = "Read/write MacroTab.json in ~/.blender-macro-tab"

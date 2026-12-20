@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/Wolfcrafter321/blender-macro-tab/main/schemas/macro-tab.schema.json",
+  "title": "Macro Tab config (MacroTab.json)",
+  "description": "One feature = one block in \"items\". Comments and trailing commas are allowed by Macro Tab (the editor may warn about them).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "items": {
+      "type": "array",
+      "description": "Blocks. Add a block to add a feature; delete it to remove the feature.",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/definitions/button" },
+          { "$ref": "#/definitions/prop" },
+          { "$ref": "#/definitions/splitter" },
+          { "$ref": "#/definitions/spacer" }
+        ]
+      }
+    },
+    "lists": {
+      "type": "array",
+      "description": "Presets: which blocks to show and in what order.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": { "$ref": "#/definitions/id" },
+          "label": { "$ref": "#/definitions/text" },
+          "items": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_.\\-]+$", "description": "Unique name of the block." },
+    "text": {
+      "description": "A text, or a text per language such as {\"en\": \"Unwrap\", \"ja\": \"展開\"}.",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string" } }
+      ]
+    },
+    "icon": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$", "description": "Blender icon name, e.g. TRASH." },
+    "argValue": {
+      "oneOf": [
+        { "type": ["boolean", "number", "string", "null"] },
+        { "type": "array", "items": { "type": ["boolean", "number", "string", "null", "array"] } }
+      ]
+    },
+    "button": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "type": { "const": "button" },
+        "label": { "$ref": "#/definitions/text" },
+        "description": { "$ref": "#/definitions/text" },
+        "category": { "type": "string", "description": "Group name. \"A/B\" puts group B inside group A." },
+        "enabled": { "type": "boolean" },
+        "operator": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9_]+$", "description": "bl_idname of a Blender operator, e.g. uv.unwrap or macro_tab.set_deform." },
+        "script": { "type": "string", "description": "Path of a .py file to run. Needs the add-on preference \"Allow Script Blocks\"." },
+        "args": { "type": "object", "propertyNames": { "pattern": "^[A-Za-z][A-Za-z0-9_]*$" }, "additionalProperties": { "$ref": "#/definitions/argValue" } },
+        "context": { "enum": ["EXEC_DEFAULT", "INVOKE_DEFAULT"], "description": "INVOKE_DEFAULT opens the operator's dialog if it has one." },
+        "icon": { "$ref": "#/definitions/icon" },
+        "confirm": { "$ref": "#/definitions/text", "description": "Ask this question before running." }
+      },
+      "oneOf": [{ "required": ["operator"] }, { "required": ["script"] }]
+    },
+    "prop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "path"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "type": { "const": "prop" },
+        "label": { "$ref": "#/definitions/text" },
+        "description": { "$ref": "#/definitions/text" },
+        "category": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "path": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$", "description": "Data path from the context, e.g. scene.render.film_transparent." },
+        "slider": { "type": "boolean" },
+        "toggle": { "type": "boolean" },
+        "expand": { "type": "boolean" },
+        "icon": { "$ref": "#/definitions/icon" }
+      }
+    },
+    "splitter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "type": { "const": "splitter" },
+        "label": { "$ref": "#/definitions/text" },
+        "description": { "$ref": "#/definitions/text" },
+        "category": { "type": "string" },
+        "enabled": { "type": "boolean" }
+      }
+    },
+    "spacer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "type": { "const": "spacer" },
+        "label": { "$ref": "#/definitions/text" },
+        "description": { "$ref": "#/definitions/text" },
+        "category": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "size": { "enum": ["small", "medium", "large"] }
+      }
+    }
+  }
+}
